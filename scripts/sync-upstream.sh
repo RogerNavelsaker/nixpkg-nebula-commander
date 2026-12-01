@@ -18,8 +18,8 @@ SRC_HASH=$src_hash perl -0pi -e 's/(rev = "v\$\{version\}";\s*hash = ")[^"]+(")/
 sed -i -E "s|(outputHash = \")[^\"]+(\";)|\1$fake\2|" flake.nix
 log=$(mktemp)
 if nix build .#frontend --no-link --accept-flake-config >"$log" 2>&1; then :; else
-  deps_hash=$(grep -oE 'got:\s+sha256-[A-Za-z0-9+/=]+' "$log" | head -n1 | grep -oE 'sha256-[A-Za-z0-9+/=]+')
-  [ -n "$deps_hash" ] || { cat "$log" >&2; echo "could not derive outputHash" >&2; exit 1; }
+  deps_hash=$(grep -oE 'got:\s+sha256-[A-Za-z0-9+/=]+' "$log" | head -n1 | grep -oE 'sha256-[A-Za-z0-9+/=]+' || true)
+  [ -n "$deps_hash" ] || { tail -n 40 "$log" >&2; echo "could not derive outputHash" >&2; exit 1; }
   sed -i -E "s|(outputHash = \")[^\"]+(\";)|\1$deps_hash\2|" flake.nix
 fi
 rm -f "$log"
