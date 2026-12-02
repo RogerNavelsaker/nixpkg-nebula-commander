@@ -16,12 +16,13 @@
     ];
   };
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/3ec636362e1816bc2f0888fa0fa2c69f1bc9e504";
+  inputs.multiverse.url = "github:fzakaria/nixpkgs-multiverse";
 
-  outputs = { nixpkgs, ... }:
+  outputs = { multiverse, ... }:
     let
       system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
+      # multiverse snapshot 2026-11-01 (0bb2eedc20e4): nebula 1.11.2 and a usable python-jose; the newest snapshot (2026-11-29) has nebula 1.12.0 and marks python-jose 3.5.0 insecure (CVE-2026-120459).
+      pkgs = multiverse.multiverse.${system}.at "0bb2eedc20e4";
 
       version = "0.9.0";
       source = pkgs.fetchFromGitHub {
