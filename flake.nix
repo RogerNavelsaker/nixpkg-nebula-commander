@@ -21,7 +21,7 @@
   outputs = { multiverse, ... }:
     let
       system = "x86_64-linux";
-      # multiverse revision 2026-11-01-0bb2eedc20e4: nebula 1.11.2 and a non-insecure python-jose (tip marks python-jose 3.5.0 insecure, CVE-2026-120459, and has nebula 1.12.0).
+      # multiverse snapshot 2026-11-01 (0bb2eedc20e4): nebula 1.11.2 and a usable python-jose; the newest snapshot (2026-11-29) has nebula 1.12.0 and marks python-jose 3.5.0 insecure (CVE-2026-120459).
       pkgs = multiverse.multiverse.${system}.at "0bb2eedc20e4";
 
       version = "0.9.0";
