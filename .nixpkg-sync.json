@@ -5,7 +5,12 @@
   "tag_prefix": "v",
   "version_file": "flake.nix",
   "version_grep": "version = \"[^\"]+\"",
-  "pinned_paths": ["frontend.bun.lock"],
+  "pinned_paths": [
+    "frontend.bun.lock"
+  ],
   "pinned_flake_regex": "outputHash|hash = ",
-  "sync_script": "bash scripts/sync-upstream.sh"
+  "sync_script": "bash scripts/sync-upstream.sh",
+  "lock_inputs": [
+    "multiverse"
+  ]
 }
