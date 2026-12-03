@@ -9,8 +9,5 @@
     "frontend.bun.lock"
   ],
   "pinned_flake_regex": "outputHash|hash = ",
-  "sync_script": "bash scripts/sync-upstream.sh",
-  "lock_inputs": [
-    "multiverse"
-  ]
+  "sync_script": "bash scripts/sync-upstream.sh"
 }
