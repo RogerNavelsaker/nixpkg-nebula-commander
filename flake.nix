@@ -90,7 +90,7 @@
         dontUnpack = true;
         nativeBuildInputs = [ pkgs.bun ];
         outputHashMode = "recursive";
-        outputHash = "sha256-PILlUhouWrlLIwfqhEyTWDIYItsTmAVVK3PXGI/gOKM=";
+        outputHash = "sha256-Rzpv98ErwthCYFR13S3OVa1Dmb+Z3/q4sRFa6FUIGlw=";
         dontFixup = true;
         installPhase = ''
           export HOME="$TMPDIR/home"
